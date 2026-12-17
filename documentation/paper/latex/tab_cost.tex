@@ -1,0 +1,17 @@
+\begin{table}[!t]
+\caption{Cost of Quantization and Gradient Checkpointing (Qwen2.5-1.5B, Rank 8, Batch 16, Emoji Kept, A100 40~GB, Three Seeds)}
+\label{tab:cost}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Setting & Peak GB $\downarrow$ & Time (s) $\downarrow$ & F1 Ar & F1 La \\
+\midrule
+LoRA & 10.4 & \textbf{68} & 0.988 & 0.947 \\
+LoRA + checkpointing & 4.2 & 118 & 0.991 & 0.948 \\
+QLoRA & 17.9 & 94 & 0.985 & 0.918 \\
+QLoRA + checkpointing & \textbf{3.1} & 158 & 0.985 & 0.918 \\
+\bottomrule
+\end{tabular}
+\end{table}

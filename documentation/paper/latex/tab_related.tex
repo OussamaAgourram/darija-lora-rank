@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\caption{Prior Work Closest to This Study}
+\label{tab:related}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.2\columnwidth}p{0.34\columnwidth}p{0.4\columnwidth}@{}}
+\toprule
+Work & Setting & Reported finding \\
+\midrule
+Hu et al.\ \cite{hu2022lora} & LoRA on GPT-3, English & ranks of 1--8 match higher ranks; may not hold when the task language differs from pretraining \\
+Dettmers et al.\ \cite{dettmers2023qlora} & QLoRA, 4-bit NF4, adapters on all linear layers & rank has little effect on final scores \\
+Biderman et al.\ \cite{biderman2024lora} & LoRA vs.\ full tuning, code and math & LoRA learns less and forgets less \\
+Jbel et al.\ \cite{jbel2024sentiment} & MYC, YouTube comments in Arabic and Latin script & CNN 92.4\%, LSTM 87.2\% accuracy after preprocessing that deletes emojis \\
+Shang et al.\ \cite{shang2025atlas} & Atlas-Chat, Gemma~2 on Darija-SFT-Mixture & one LoRA setting (rank 256); full tuning forgets \\
+Muller et al.\ \cite{muller2020can} & mBERT, Latin-script Algerian Arabizi & transfer to an unseen dialect measured \\
+\bottomrule
+\end{tabular}
+\end{table}

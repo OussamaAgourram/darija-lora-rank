@@ -30,7 +30,7 @@ src/darija/      the experiment code as a Python package (data, baselines, LoRA/
 scripts/         rebuild the result files, the per-experiment folders, the figures and the experiment notebooks
 results/         all_runs/ (every run) and one folder per experiment (CSV files and figures)
 tests/           CPU smoke test of the whole pipeline with tiny random models
-documentation/   paper (to be added), presentation (final slides, PDF), progress report
+documentation/   paper (LaTeX source and PDF), presentation (final slides, PDF), progress report
 ```
 
 ## Note on the notebooks

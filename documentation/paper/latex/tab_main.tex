@@ -1,0 +1,27 @@
+\begin{table}[!t]
+\caption{Macro-F1 at Rank 8 for Each Training and Test Script (Mean of Seeds; Chance $=0.5$)}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Ar$\to$Ar & Ar$\to$La & La$\to$La & La$\to$Ar \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Emoji kept}} \\
+MYC-LSTM & 0.971 & 0.965 & 0.975 & 0.970 \\
+char-BiLSTM & 0.966 & 0.771 & 0.975 & 0.838 \\
+Qwen2.5-1.5B LoRA & \textbf{0.988} & 0.946 & 0.983 & 0.972 \\
+Qwen2.5-1.5B QLoRA & 0.986 & 0.924 & \textbf{0.985} & 0.934 \\
+GPT-2 XL LoRA & 0.979 & \textbf{0.975} & -- & -- \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Emoji removed}} \\
+MYC-LSTM & 0.801 & 0.343 & \textbf{0.728} & 0.490 \\
+char-BiLSTM & 0.772 & 0.347 & \textbf{0.728} & 0.492 \\
+Qwen2.5-1.5B LoRA & \textbf{0.812} & 0.461 & 0.715 & \textbf{0.680} \\
+Qwen2.5-1.5B QLoRA & 0.803 & 0.419 & -- & -- \\
+GPT-2 XL LoRA & 0.731 & \textbf{0.481} & -- & -- \\
+\bottomrule
+\multicolumn{5}{@{}p{0.95\columnwidth}@{}}{\scriptsize Ar = Arabic script, La = Latin script; train$\to$test. Five seeds for MYC-LSTM, char-BiLSTM and Qwen; three for GPT-2 XL. -- = not run.}
+\end{tabular}
+\end{table}
