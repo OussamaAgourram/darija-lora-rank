@@ -1,0 +1,8 @@
+task,metric,ranks,eta2,anova_p
+classification (MYC),"LoRA macro-F1, arabic test","(4, 8, 16, 32)",0.1484,0.4493
+classification (MYC),"LoRA macro-F1, latin test","(4, 8, 16, 32)",0.1922,0.3185
+classification (MYC),"QLoRA macro-F1, arabic test","(4, 8, 16, 32)",0.4683,0.0155
+classification (MYC),"QLoRA macro-F1, latin test","(4, 8, 16, 32)",0.1187,0.5556
+generation (SFT),nll_arabic,"(4, 8, 16, 32, 64)",0.9992,0.0
+generation (SFT),chrf_arabic,"(4, 8, 16, 32, 64)",0.4428,0.1726
+generation (SFT),script_match_arabic,"(4, 8, 16, 32, 64)",0.2857,0.4516

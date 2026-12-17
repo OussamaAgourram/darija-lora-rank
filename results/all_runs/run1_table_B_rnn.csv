@@ -1,0 +1,7 @@
+,,mean,mean,std,std
+test_set,,arabic,latin,arabic,latin
+arch,train_script,,,,
+MYC-LSTM,arabic,0.9698,0.9614,0.009,0.0134
+MYC-LSTM,latin,0.9726,0.9756,0.0055,0.0058
+char-BiLSTM,arabic,0.97,0.7874,0.0066,0.1434
+char-BiLSTM,latin,0.8858,0.9772,0.1192,0.0038

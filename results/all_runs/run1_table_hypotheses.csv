@@ -1,0 +1,56 @@
+hyp,setting,comparison,estimate,ci_low,ci_high,verdict
+H1,atlasia Qwen2.5-1.5B LoRA test=test n=494,rank 32 − rank 4,0.0493,-0.0161,0.1148,inconclusive
+H1,atlasia Qwen2.5-1.5B LoRA test=test n=988,rank 32 − rank 4,0.2037,0.1636,0.2437,meaningful difference
+H1,atlasia Qwen2.5-1.5B LoRA test=test n=1976,rank 32 − rank 4,0.0573,-0.0151,0.1297,inconclusive
+H1,atlasia Qwen2.5-1.5B LoRA test=test n=3978,rank 32 − rank 4,0.0337,0.0222,0.0452,inconclusive
+H1,atlasia Qwen2.5-1.5B QLoRA test=test n=494,rank 32 − rank 4,0.0623,-0.0393,0.164,inconclusive
+H1,atlasia Qwen2.5-1.5B QLoRA test=test n=3978,rank 32 − rank 4,0.0277,0.0045,0.0508,inconclusive
+H1,myc GPT-2 XL LoRA test=arabic,rank 32 − rank 4,0.0023,-0.0123,0.017,no meaningful difference
+H1,myc GPT-2 XL LoRA test=latin,rank 32 − rank 4,0.0093,-0.0198,0.0384,inconclusive
+H1,myc GPT-2 XL QLoRA test=arabic,rank 32 − rank 4,0.011,-0.0028,0.0248,no meaningful difference
+H1,myc GPT-2 XL QLoRA test=latin,rank 32 − rank 4,0.011,-0.0014,0.0234,no meaningful difference
+H1,myc Qwen2.5-1.5B LoRA test=arabic,rank 32 − rank 4,0.003,-0.0023,0.0083,no meaningful difference
+H1,myc Qwen2.5-1.5B LoRA test=latin,rank 32 − rank 4,0.0296,-0.0135,0.0727,inconclusive
+H1,myc Qwen2.5-1.5B QLoRA test=arabic,rank 32 − rank 4,0.0058,0.001,0.0106,no meaningful difference
+H1,myc Qwen2.5-1.5B QLoRA test=latin,rank 32 − rank 4,0.0454,-0.033,0.1238,inconclusive
+H2,atlasia Qwen2.5-1.5B r=4 test=test n=494,QLoRA − LoRA,0.0163,-0.0166,0.0493,inconclusive
+H2,atlasia Qwen2.5-1.5B r=4 test=test n=3978,QLoRA − LoRA,0.0007,-0.0222,0.0236,no meaningful difference
+H2,atlasia Qwen2.5-1.5B r=32 test=test n=494,QLoRA − LoRA,0.0293,-0.065,0.1237,inconclusive
+H2,atlasia Qwen2.5-1.5B r=32 test=test n=3978,QLoRA − LoRA,-0.0053,-0.025,0.0144,no meaningful difference
+H2,myc GPT-2 XL r=4 test=arabic,QLoRA − LoRA,-0.0047,-0.0188,0.0094,no meaningful difference
+H2,myc GPT-2 XL r=4 test=latin,QLoRA − LoRA,0.0007,-0.0293,0.0306,inconclusive
+H2,myc GPT-2 XL r=8 test=arabic,QLoRA − LoRA,0.0017,-0.0109,0.0142,no meaningful difference
+H2,myc GPT-2 XL r=8 test=latin,QLoRA − LoRA,0.0067,-0.0131,0.0264,no meaningful difference
+H2,myc GPT-2 XL r=16 test=arabic,QLoRA − LoRA,0.0023,-0.0096,0.0143,no meaningful difference
+H2,myc GPT-2 XL r=16 test=latin,QLoRA − LoRA,0.0043,-0.0079,0.0166,no meaningful difference
+H2,myc GPT-2 XL r=32 test=arabic,QLoRA − LoRA,0.004,-0.011,0.019,no meaningful difference
+H2,myc GPT-2 XL r=32 test=latin,QLoRA − LoRA,0.0023,-0.0121,0.0167,no meaningful difference
+H2,myc Qwen2.5-1.5B r=4 test=arabic,QLoRA − LoRA,-0.003,-0.0083,0.0023,no meaningful difference
+H2,myc Qwen2.5-1.5B r=4 test=latin,QLoRA − LoRA,-0.028,-0.1044,0.0484,inconclusive
+H2,myc Qwen2.5-1.5B r=8 test=arabic,QLoRA − LoRA,-0.0034,-0.0081,0.0013,no meaningful difference
+H2,myc Qwen2.5-1.5B r=8 test=latin,QLoRA − LoRA,-0.0286,-0.0927,0.0355,inconclusive
+H2,myc Qwen2.5-1.5B r=16 test=arabic,QLoRA − LoRA,-0.0024,-0.0066,0.0018,no meaningful difference
+H2,myc Qwen2.5-1.5B r=16 test=latin,QLoRA − LoRA,-0.0262,-0.0827,0.0303,inconclusive
+H2,myc Qwen2.5-1.5B r=32 test=arabic,QLoRA − LoRA,-0.0002,-0.0049,0.0045,no meaningful difference
+H2,myc Qwen2.5-1.5B r=32 test=latin,QLoRA − LoRA,-0.0122,-0.0633,0.0389,inconclusive
+H2,"myc Qwen2.5-1.5B r=8, checkpointing off in both",QLoRA / LoRA cost,1.2061,,,"memory x1.21, time x1.37"
+H2,"myc Qwen2.5-1.5B r=8, checkpointing on in both",QLoRA / LoRA cost,0.7375,,,"memory x0.74, time x1.34"
+H3,"Qwen2.5-1.5B LoRA r=8, Arabic→Latin",Latin F1 − chance (0.5),0.4526,0.4166,0.4886,transfers
+H3,"Qwen2.5-1.5B LoRA r=8, Arabic→Latin",LLM − MYC-LSTM (Latin F1),-0.0088,-0.0443,0.0267,inconclusive
+H3,"Qwen2.5-1.5B LoRA r=8, Arabic→Latin",LLM − char-BiLSTM (Latin F1),0.1652,-0.0111,0.3415,inconclusive
+H3,"Qwen2.5-1.5B LoRA r=8, Arabic→Latin",emoji removed − kept (Latin F1),-0.4916,-0.6278,-0.3554,"emoji carry part of the transfer, little transfer left"
+H3,"Qwen2.5-1.5B QLoRA r=8, Arabic→Latin",Latin F1 − chance (0.5),0.424,0.3599,0.4881,transfers
+H3,"Qwen2.5-1.5B QLoRA r=8, Arabic→Latin",LLM − MYC-LSTM (Latin F1),-0.0374,-0.1006,0.0258,inconclusive
+H3,"Qwen2.5-1.5B QLoRA r=8, Arabic→Latin",LLM − char-BiLSTM (Latin F1),0.1366,-0.0384,0.3116,inconclusive
+H3,"Qwen2.5-1.5B QLoRA r=8, Arabic→Latin",emoji removed − kept (Latin F1),-0.5052,-0.6433,-0.3671,"emoji carry part of the transfer, little transfer left"
+H3,"GPT-2 XL LoRA r=8, Arabic→Latin",Latin F1 − chance (0.5),0.475,0.4529,0.4971,transfers
+H3,"GPT-2 XL LoRA r=8, Arabic→Latin",LLM − MYC-LSTM (Latin F1),0.0136,-0.0059,0.0331,inconclusive
+H3,"GPT-2 XL LoRA r=8, Arabic→Latin",LLM − char-BiLSTM (Latin F1),0.1876,0.0099,0.3653,inconclusive
+H3,"GPT-2 XL LoRA r=8, Arabic→Latin",emoji removed − kept (Latin F1),-0.4957,-0.7223,-0.269,"emoji carry part of the transfer, little transfer left"
+H3,"GPT-2 XL QLoRA r=8, Arabic→Latin",Latin F1 − chance (0.5),0.4817,0.4745,0.4888,transfers
+H3,"GPT-2 XL QLoRA r=8, Arabic→Latin",LLM − MYC-LSTM (Latin F1),0.0203,0.0038,0.0367,inconclusive
+H3,"GPT-2 XL QLoRA r=8, Arabic→Latin",LLM − char-BiLSTM (Latin F1),0.1943,0.0163,0.3722,inconclusive
+H3,"GPT-2 XL QLoRA r=8, Arabic→Latin",emoji removed − kept (Latin F1),-0.5053,-0.6567,-0.3539,"emoji carry part of the transfer, little transfer left"
+H3,"MYC-LSTM, Arabic→Latin",emoji removed − kept (Latin F1),-0.6236,-0.64,-0.6072,drop
+H3,"char-BiLSTM, Arabic→Latin",emoji removed − kept (Latin F1),-0.4062,-0.5816,-0.2308,drop
+H4,largest eta² over metrics,generation vs classification,0.5309,,,supported (eta² generation 1.00 vs classification 0.47)

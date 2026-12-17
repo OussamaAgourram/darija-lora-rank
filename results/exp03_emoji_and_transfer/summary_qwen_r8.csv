@@ -1,0 +1,15 @@
+method,emoji,train_script,test_set,mean,sd,runs
+LoRA,kept,arabic,arabic,0.9883,0.0046,5
+LoRA,kept,arabic,latin,0.9455,0.02,5
+LoRA,kept,latin,arabic,0.9723,0.0124,5
+LoRA,kept,latin,latin,0.9832,0.0022,5
+LoRA,removed,arabic,arabic,0.8119,0.0082,5
+LoRA,removed,arabic,latin,0.4611,0.1109,5
+LoRA,removed,latin,arabic,0.6802,0.0498,5
+LoRA,removed,latin,latin,0.7152,0.0087,5
+QLoRA,kept,arabic,arabic,0.9862,0.0027,5
+QLoRA,kept,arabic,latin,0.924,0.0516,5
+QLoRA,kept,latin,arabic,0.9336,0.0898,5
+QLoRA,kept,latin,latin,0.9845,0.0024,5
+QLoRA,removed,arabic,arabic,0.8025,0.0084,5
+QLoRA,removed,arabic,latin,0.4189,0.1127,5

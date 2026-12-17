@@ -1,0 +1,9 @@
+model,train,arabic,latin,transfer_loss
+LoRA,arabic,0.9896,0.9526,0.037
+LoRA,latin,0.9783,0.9837,0.0053
+MYC-LSTM,arabic,0.9698,0.9614,0.0084
+MYC-LSTM,latin,0.9726,0.9756,0.003
+QLoRA,arabic,0.9862,0.924,0.0622
+QLoRA,latin,0.9738,0.984,0.0102
+char-BiLSTM,arabic,0.97,0.7874,0.1826
+char-BiLSTM,latin,0.8858,0.9772,0.0914

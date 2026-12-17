@@ -1,0 +1,7 @@
+emoji,method,grad_ckpt,runs,time_s,peak_gb,F1_arabic,F1_latin
+kept,LoRA,False,3,68.0333,10.3833,0.9878,0.9471
+kept,LoRA,True,3,118.3333,4.19,0.991,0.948
+kept,QLoRA,False,3,94.3333,17.9267,0.985,0.918
+kept,QLoRA,True,3,158.3333,3.09,0.985,0.918
+removed,LoRA,False,3,67.9667,13.8367,0.8107,0.4575
+removed,QLoRA,True,3,155.6333,2.97,0.8062,0.3705

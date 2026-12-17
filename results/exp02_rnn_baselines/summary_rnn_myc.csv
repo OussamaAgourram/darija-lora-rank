@@ -1,0 +1,17 @@
+arch,emoji,train_script,test_set,mean,sd,runs
+MYC-LSTM,kept,arabic,arabic,0.9713,0.0088,5
+MYC-LSTM,kept,arabic,latin,0.9646,0.0145,5
+MYC-LSTM,kept,latin,arabic,0.9696,0.0082,5
+MYC-LSTM,kept,latin,latin,0.975,0.0057,5
+MYC-LSTM,removed,arabic,arabic,0.8011,0.0089,5
+MYC-LSTM,removed,arabic,latin,0.3429,0.0097,5
+MYC-LSTM,removed,latin,arabic,0.4904,0.0918,5
+MYC-LSTM,removed,latin,latin,0.7283,0.0072,5
+char-BiLSTM,kept,arabic,arabic,0.9663,0.0099,5
+char-BiLSTM,kept,arabic,latin,0.7713,0.1228,5
+char-BiLSTM,kept,latin,arabic,0.838,0.1172,5
+char-BiLSTM,kept,latin,latin,0.975,0.0064,5
+char-BiLSTM,removed,arabic,arabic,0.7718,0.0072,5
+char-BiLSTM,removed,arabic,latin,0.3471,0.0129,5
+char-BiLSTM,removed,latin,arabic,0.4917,0.0821,5
+char-BiLSTM,removed,latin,latin,0.7277,0.0334,5

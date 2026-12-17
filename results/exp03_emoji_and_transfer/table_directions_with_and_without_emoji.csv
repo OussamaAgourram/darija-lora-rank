@@ -1,0 +1,16 @@
+emoji,model,train,arabic,latin,transfer_loss
+kept,MYC-LSTM,arabic,0.9713,0.9646,0.0067
+kept,MYC-LSTM,latin,0.9696,0.975,0.0054
+kept,Qwen LoRA,arabic,0.9883,0.9455,0.0428
+kept,Qwen LoRA,latin,0.9723,0.9832,0.0109
+kept,Qwen QLoRA,arabic,0.9862,0.924,0.0622
+kept,Qwen QLoRA,latin,0.9336,0.9845,0.0509
+kept,char-BiLSTM,arabic,0.9663,0.7713,0.195
+kept,char-BiLSTM,latin,0.838,0.975,0.137
+removed,MYC-LSTM,arabic,0.8011,0.3429,0.4581
+removed,MYC-LSTM,latin,0.4904,0.7283,0.2379
+removed,Qwen LoRA,arabic,0.8119,0.4611,0.3508
+removed,Qwen LoRA,latin,0.6802,0.7152,0.0351
+removed,Qwen QLoRA,arabic,0.8025,0.4189,0.3836
+removed,char-BiLSTM,arabic,0.7718,0.3471,0.4247
+removed,char-BiLSTM,latin,0.4917,0.7277,0.2359

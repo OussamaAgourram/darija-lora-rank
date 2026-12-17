@@ -1,0 +1,17 @@
+method,test,rank,2,4,gain_from_more_epochs
+LoRA,arabic,4,0.8095,0.8149,0.0054
+LoRA,arabic,8,0.8107,,
+LoRA,arabic,16,0.8134,,
+LoRA,arabic,32,0.8069,0.8243,0.0174
+LoRA,latin,4,0.4526,0.5389,0.0863
+LoRA,latin,8,0.4575,,
+LoRA,latin,16,0.495,,
+LoRA,latin,32,0.5209,0.5428,0.0219
+QLoRA,arabic,4,0.7992,,
+QLoRA,arabic,8,0.8062,,
+QLoRA,arabic,16,0.8037,,
+QLoRA,arabic,32,0.8049,,
+QLoRA,latin,4,0.3678,,
+QLoRA,latin,8,0.3705,,
+QLoRA,latin,16,0.3773,,
+QLoRA,latin,32,0.4191,,
