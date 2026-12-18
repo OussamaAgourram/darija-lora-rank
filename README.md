@@ -140,6 +140,6 @@ between Arabic and Latin scripted dialect," *Language Resources and Evaluation*,
 Atlasia: Moroccan Darija domain classifier dataset, Hugging Face. Darija-SFT-Mixture: G. Shang et al., "Atlas-Chat: Adapting
 large language models for low-resource Moroccan Arabic dialect," LoResLM workshop, 2025. See `data/README.md`.
 
-Generative AI (Claude, Anthropic) was used to help write and debug the experiment code, analyse the results and prepare the
-text of the paper, and to organise this repository: turning the two full notebooks into the per-experiment notebooks and
-writing the README files. The author designed the study and ran all experiments on Google Colab.
+Generative AI (Claude, Anthropic) was used to help write and debug the experiment code and analyse the results, to write
+the text of the paper in collaboration with the author, who revised and edited it, and to organise this repository: turning
+the two full notebooks into the per-experiment notebooks and writing the README files. The author designed the study and ran all experiments on Google Colab.
