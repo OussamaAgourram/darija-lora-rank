@@ -39,9 +39,10 @@ documentation/   paper (LaTeX source and PDF), presentation (final slides, PDF),
 All experiments were run in **two full notebooks on an A100 GPU** (Google Colab), kept in `notebooks/full_runs/`:
 `run1_a100_emoji_kept.ipynb` and `run2_a100_emoji_removed_and_generation.ipynb`. Every reported result comes from these
 two runs. (`run0_progress_pilot_t4.ipynb` is the earlier pilot of the progress report; its numbers are not used.)
-The code cells and their outputs are exactly as executed. Only the markdown text cells were edited for the repository,
-to remove working notes such as run-time estimates and Colab instructions; the printed outputs still show the messages
-the code printed during the run.
+The code and the outputs are as executed. For the repository, the markdown text cells were edited to remove working notes
+such as run-time estimates and Colab instructions, and in the code three operator notes were reworded: the message that the
+install cell prints when it restarts the runtime (never triggered in these runs) and two setting comments in run 2.
+No instruction that runs was changed.
 
 The experiment notebooks `notebooks/exp01_…` to `exp11_…` were **not run separately**. They were created afterwards, to
 follow the course's file organisation (one notebook per experiment, in the order of the paper), by copying each
