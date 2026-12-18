@@ -5,11 +5,12 @@ by Oussama Agourram, Al Akhawayn University in Ifrane, Fall 2026.
 
 We adapt Qwen2.5-1.5B (and GPT-2, from Small to XL) to Moroccan Darija with LoRA and QLoRA, vary the adapter rank from
 4 to 32, and compare with two recurrent networks trained only on Darija. Darija is written in Arabic and in Latin script
-(Arabizi), so every classifier is trained on one script and tested on both. Because 99.9% of positive comments in MYC
-carry an emoji, every classification setting was run twice: with emoji and with every emoji removed.
+(Arabizi), so every classifier is trained on one script and tested on both. Because almost all positive comments in MYC
+carry an emoji (99.9% in Arabic script, 99.7% in Latin script), every classification setting was run twice: with emoji and with every emoji removed.
 
 **Main findings**
-- **Emoji were doing the work.** With emoji, every model scores about 0.97 macro-F1, even on the script it was not trained on.
+- **Emoji were doing the work.** With emoji, every model scores 0.97–0.99 macro-F1 within a script, and all but the char-BiLSTM keep
+  0.92–0.98 on the script they were not trained on.
   Without emoji, Arabic-to-Latin transfer collapses (MYC-LSTM 0.97 → 0.34); only Qwen transfers, Latin to Arabic (0.68 vs 0.49).
 - **The recurrent baseline holds.** Within a script and without emoji, the 0.7M-parameter MYC-LSTM (0.801) ties the
   1.5B-parameter Qwen (0.812); the difference is inside the ±0.03 margin.
@@ -79,11 +80,12 @@ All reported numbers come from two Google Colab runs on NVIDIA A100 GPUs:
   generation experiment in both scripts. 75 LLM classification runs, 40 RNN runs, 10 generation runs.
 - **Run 0** (`run0_progress_pilot_t4.ipynb`, T4) is the pilot of the progress report; its numbers are not used here.
 
-Settings shared by every LLM run: LoRA on all linear layers, alpha = 2 × rank, LoRA dropout 0.05, AdamW with learning rate
-2 × 10⁻⁴ and 6% warm-up, 2 epochs, batch 16, fp16; QLoRA stores the frozen weights in 4-bit NF4 with double quantisation.
-These values were fixed before the runs (the pilot's settings) and not tuned; the batch-size (exp06) and epoch (exp07)
-studies check how sensitive the results are to them. Macro-F1 is the metric; differences under 0.03 count as no
-practical difference.
+Default settings of the LLM classification runs: LoRA on all linear layers, alpha = 2 × rank, LoRA dropout 0.05, AdamW with
+learning rate 2 × 10⁻⁴ and 6% warm-up, 2 epochs, batch 16, fp16; QLoRA stores the frozen weights in 4-bit NF4 with double
+quantisation. The batch-size (exp06) and epoch (exp07) studies change one of these values, and generation (exp10) trains for 1 epoch.
+These values were fixed before the runs (the pilot's settings) and not tuned; the batch-size and epoch studies check how
+sensitive the results are to them. Macro-F1 is the metric; a difference whose 95% confidence interval lies within ±0.03
+counts as no practical difference.
 
 **Where the result files come from.** Run 1's result files were lost. The connection to Google Drive failed during the run
 (the notebook printed "Drive not mounted, results stay in the runtime"), so its CSV files were written only inside the Colab
@@ -140,5 +142,5 @@ between Arabic and Latin scripted dialect," *Language Resources and Evaluation*,
 Atlasia: Moroccan Darija domain classifier dataset, Hugging Face. Darija-SFT-Mixture: G. Shang et al., "Atlas-Chat: Adapting
 large language models for low-resource Moroccan Arabic dialect," LoResLM workshop, 2025. See `data/README.md`.
 
-Generative AI (Claude, Anthropic) assisted with the code, the analysis and the organisation of this repository;
-the experiments were run by the author on Google Colab.
+Generative AI (Claude, Anthropic) was used to help write and debug the experiment code, analyse the results, prepare the
+text of the paper and organise this repository; the author designed the study and ran all experiments on Google Colab.

@@ -17,34 +17,10 @@ plt.rcParams.update({"font.family": "TeX Gyre Termes", "font.size": 8, "axes.tit
 W = 3.5
 TEAL, ORANGE, BLUE, RED, GREY = "#1b7a6e", "#d98a00", "#1f5fa8", "#b5462a", "#888888"
 
-# ---------- Fig. 1: four train/test directions, emoji kept vs removed ----------
+# ---------- data shared by the figures ----------
 rnn = pd.read_csv(f"{R}/exp02_rnn_baselines/summary_rnn_myc.csv")
-q = pd.read_csv(f"{R}/exp03_emoji_and_transfer/table_kept_vs_removed.csv")
-dirs = [("arabic", "arabic", "Ar$\\to$Ar"), ("arabic", "latin", "Ar$\\to$La"), ("latin", "latin", "La$\\to$La"), ("latin", "arabic", "La$\\to$Ar")]
-models = ["MYC-LSTM", "char-BiLSTM", "Qwen LoRA r=8"]
-def val(model, emoji, tr, te):
-    if model == "Qwen LoRA r=8":
-        r = q[(q.model == "Qwen2.5-1.5B") & (q.method == "LoRA") & (q["rank"] == 8) & (q.train_script == tr)].iloc[0]
-        return r[f"mean_{te} ({emoji})"], r[f"std_{te} ({emoji})"]
-    r = rnn[(rnn.arch == model) & (rnn.emoji == emoji) & (rnn.train_script == tr) & (rnn.test_set == te)].iloc[0]
-    return r["mean"], r["sd"]
-fig, axes = plt.subplots(1, 2, figsize=(W, 1.85), sharey=True)
-cols = [TEAL, "#9fd0c8", ORANGE, "#f3cf86"]; hatch = ["", "////", "", "////"]
-for ax, emoji, title in zip(axes, ["kept", "removed"], ["(a) emoji kept", "(b) emoji removed"]):
-    x = np.arange(len(models)); w = 0.2
-    for k, (tr, te, lab) in enumerate(dirs):
-        m, s = zip(*[val(mo, emoji, tr, te) for mo in models])
-        ax.bar(x + (k - 1.5) * w, m, w, yerr=s, color=cols[k], hatch=hatch[k], edgecolor="#333333", linewidth=0.3,
-               error_kw=dict(lw=0.5, capsize=1), label=lab)
-    ax.axhline(0.5, color=GREY, lw=0.6, ls="--")
-    ax.set_xticks(x); ax.set_xticklabels(["MYC-\nLSTM", "char-\nBiLSTM", "Qwen\nLoRA r8"]); ax.set_title(title)
-    ax.set_ylim(0.2, 1.02)
-axes[0].set_ylabel("macro-F1")
-fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.04), handlelength=1.2, columnspacing=0.8)
-fig.tight_layout(rect=(0, 0, 1, 0.9), w_pad=0.4)
-fig.savefig(f"{OUT}/fig_directions.pdf", bbox_inches="tight"); plt.close(fig)
 
-# ---------- Fig. 2: rank sweep (Qwen, trained on Arabic script) ----------
+# ---------- Fig. 1 (fig_rank.pdf): rank sweep (Qwen, trained on Arabic script) ----------
 rs = pd.read_csv(f"{R}/exp04_rank_and_seed/summary_rank_sweep.csv")
 lstm_removed = rnn[(rnn.arch == "MYC-LSTM") & (rnn.emoji == "removed") & (rnn.train_script == "arabic")].set_index("test_set")["mean"]
 fig, axes = plt.subplots(1, 2, figsize=(W, 2.05), sharey=False)
@@ -65,7 +41,7 @@ fig.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(0.52, 1.0), handlel
 fig.tight_layout(rect=(0, 0, 1, 0.76), w_pad=0.6)
 fig.savefig(f"{OUT}/fig_rank.pdf", bbox_inches="tight"); plt.close(fig)
 
-# ---------- Fig. 3: seed vs rank (no emoji) ----------
+# ---------- Fig. 2 (fig_seeds.pdf): seed vs rank (no emoji) ----------
 runs = pd.read_csv(f"{R}/exp04_rank_and_seed/rank_sweep_runs.csv")
 var = pd.read_csv(f"{R}/exp04_rank_and_seed/table_seed_vs_rank_variance.csv")
 fig, axes = plt.subplots(1, 2, figsize=(W, 1.9), gridspec_kw=dict(width_ratios=[1, 1.15]))
@@ -94,7 +70,7 @@ ax.legend(fontsize=6, ncol=3, loc="upper center", bbox_to_anchor=(0.3, -0.27), h
 fig.tight_layout(w_pad=0.5)
 fig.savefig(f"{OUT}/fig_seeds.pdf", bbox_inches="tight"); plt.close(fig)
 
-# ---------- Fig. 4: generation ----------
+# ---------- Fig. 3 (fig_generation.pdf): generation ----------
 g = pd.read_csv(f"{R}/exp10_generation/generation_runs.csv")
 g = g[g["rank"].isin([0, 4, 16, 64])]
 agg = g.groupby("rank")[["nll_arabic", "nll_latin", "chrf_arabic", "chrf_latin"]].agg(["mean", "std"])
