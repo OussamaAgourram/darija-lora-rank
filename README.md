@@ -38,11 +38,8 @@ documentation/   paper (LaTeX source and PDF), presentation (final slides, PDF),
 
 All experiments were run in **two full notebooks on an A100 GPU** (Google Colab), kept in `notebooks/full_runs/`:
 `run1_a100_emoji_kept.ipynb` and `run2_a100_emoji_removed_and_generation.ipynb`. Every reported result comes from these
-two runs. (`run0_progress_pilot_t4.ipynb` is the earlier pilot of the progress report; its numbers are not used.)
-The code and the outputs are as executed. For the repository, the markdown text cells were edited to remove working notes
-such as run-time estimates and Colab instructions, and in the code three operator notes were reworded: the message that the
-install cell prints when it restarts the runtime (never triggered in these runs) and two setting comments in run 2.
-No instruction that runs was changed.
+two runs, and the outputs in these notebooks are the ones produced on the A100. (`run0_progress_pilot_t4.ipynb` is the
+earlier pilot of the progress report; its numbers are not used.)
 
 The experiment notebooks `notebooks/exp01_…` to `exp11_…` were **not run separately**. They were created afterwards, to
 follow the course's file organisation (one notebook per experiment, in the order of the paper), by copying each
@@ -143,5 +140,6 @@ between Arabic and Latin scripted dialect," *Language Resources and Evaluation*,
 Atlasia: Moroccan Darija domain classifier dataset, Hugging Face. Darija-SFT-Mixture: G. Shang et al., "Atlas-Chat: Adapting
 large language models for low-resource Moroccan Arabic dialect," LoResLM workshop, 2025. See `data/README.md`.
 
-Generative AI (Claude, Anthropic) was used to help write and debug the experiment code, analyse the results, prepare the
-text of the paper and organise this repository; the author designed the study and ran all experiments on Google Colab.
+Generative AI (Claude, Anthropic) was used to help write and debug the experiment code, analyse the results and prepare the
+text of the paper, and to organise this repository: turning the two full notebooks into the per-experiment notebooks and
+writing the README files. The author designed the study and ran all experiments on Google Colab.
